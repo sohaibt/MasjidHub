@@ -11,6 +11,7 @@ import {
   findNextPrayer,
   formatCountdown,
   parseTiming,
+  resolveIqamah,
   secondsSinceMidnight,
   type PrayerEntry,
   type PrayerKey,
@@ -24,6 +25,23 @@ const PRAYER_LABEL_KEYS: Record<PrayerKey, TranslationKey> = {
   Maghrib: "prayer_maghrib",
   Isha: "prayer_isha",
 };
+
+function iqamahRaw(config: SiteConfig, key: PrayerKey): string {
+  switch (key) {
+    case "Fajr":
+      return config.iqamah_fajr;
+    case "Dhuhr":
+      return config.iqamah_dhuhr;
+    case "Asr":
+      return config.iqamah_asr;
+    case "Maghrib":
+      return config.iqamah_maghrib;
+    case "Isha":
+      return config.iqamah_isha;
+    default:
+      return "";
+  }
+}
 
 interface PrayerSchedule {
   entries: PrayerEntry[];
@@ -273,6 +291,10 @@ export function HeroSection({ config }: { config: SiteConfig }) {
                 // it were still ahead of us today.
                 const isNext =
                   nextPrayer?.key === entry.key && !nextPrayer.isTomorrow;
+                const iqamah = resolveIqamah(
+                  iqamahRaw(config, entry.key),
+                  entry.time
+                );
                 return (
                   <div
                     key={entry.key}
@@ -293,6 +315,14 @@ export function HeroSection({ config }: { config: SiteConfig }) {
                     <span className="text-sm font-bold text-brand" dir="ltr">
                       {entry.time}
                     </span>
+                    {iqamah && (
+                      <span className="mt-0.5 text-[11px] font-medium text-muted">
+                        {t("hero_iqamah", lang)}{" "}
+                        <span className="font-semibold text-content" dir="ltr">
+                          {iqamah}
+                        </span>
+                      </span>
+                    )}
                   </div>
                 );
               })}

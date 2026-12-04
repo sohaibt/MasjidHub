@@ -53,6 +53,75 @@ export function parseTiming(raw: string | undefined): string {
   return /^\d{1,2}:\d{2}$/.test(clock) ? clock : "";
 }
 
+/**
+ * "6:15 PM", "6 PM", "18:15", "1:00pm" — the same shapes the events sheet
+ * accepts. A bare "5:30" is 05:30 on the 24-hour clock, so afternoon iqamah
+ * times need a meridiem or 24-hour form.
+ */
+const CLOCK_PATTERN =
+  /^(\d{1,2})(?::(\d{2}))?\s*([AaPp])\.?[Mm]\.?$|^(\d{1,2}):(\d{2})$/;
+
+/** "+10", "+10m", "+10 min" — minutes after the calculated adhan. */
+const OFFSET_PATTERN = /^\+\s*(\d{1,3})\s*(?:m|min|mins|minutes)?$/i;
+
+const MAX_IQAMAH_OFFSET_MINUTES = 180;
+
+function formatClock(totalSeconds: number): string {
+  const hours = Math.floor(totalSeconds / 3600) % 24;
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+}
+
+function clockToSeconds(raw: string): number | null {
+  const match = CLOCK_PATTERN.exec(raw.trim());
+  if (!match) return null;
+
+  let hours: number;
+  let minutes: number;
+
+  if (match[3]) {
+    hours = Number(match[1]);
+    minutes = Number(match[2] ?? "0");
+    if (hours < 1 || hours > 12 || minutes > 59) return null;
+    const isPM = match[3].toLowerCase() === "p";
+    if (hours === 12) hours = isPM ? 12 : 0;
+    else if (isPM) hours += 12;
+  } else {
+    hours = Number(match[4]);
+    minutes = Number(match[5]);
+    if (hours > 23 || minutes > 59) return null;
+  }
+
+  return hours * 3600 + minutes * 60;
+}
+
+/**
+ * The congregation time for one prayer, as "HH:MM" on the masjid's clock.
+ *
+ * `raw` is what the masjid typed: a clock time, or "+" and a number of minutes
+ * after `adhanTime`. Blank, unrecognized, or an offset without an adhan time
+ * returns null so the tile simply omits the line.
+ */
+export function resolveIqamah(
+  raw: string | undefined,
+  adhanTime: string
+): string | null {
+  const value = (raw || "").trim();
+  if (!value) return null;
+
+  const offset = OFFSET_PATTERN.exec(value);
+  if (offset) {
+    const minutes = Number(offset[1]);
+    if (minutes > MAX_IQAMAH_OFFSET_MINUTES) return null;
+    const adhan = timeToSeconds(parseTiming(adhanTime));
+    if (adhan === null) return null;
+    return formatClock((adhan + minutes * 60) % SECONDS_PER_DAY);
+  }
+
+  const clock = clockToSeconds(value);
+  return clock === null ? null : formatClock(clock);
+}
+
 /** Seconds since midnight for an "HH:MM" string, or null if unparseable. */
 export function timeToSeconds(time: string): number | null {
   const match = /^(\d{1,2}):(\d{2})$/.exec(time);

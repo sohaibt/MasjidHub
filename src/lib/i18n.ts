@@ -20,6 +20,7 @@ export const translations = {
     en: "Prayer times are unavailable right now.",
     ar: "مواقيت الصلاة غير متاحة حالياً.",
   },
+  hero_iqamah: { en: "Iqamah", ar: "الإقامة" },
 
   // Prayer names
   prayer_fajr: { en: "Fajr", ar: "الفجر" },

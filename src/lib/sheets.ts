@@ -94,6 +94,11 @@ export async function fetchConfig(): Promise<SiteConfig> {
     jummah_time: get("jummah_time"),
     masjid_lat: getVal("masjid_lat"),
     masjid_lng: getVal("masjid_lng"),
+    iqamah_fajr: getVal("iqamah_fajr"),
+    iqamah_dhuhr: getVal("iqamah_dhuhr"),
+    iqamah_asr: getVal("iqamah_asr"),
+    iqamah_maghrib: getVal("iqamah_maghrib"),
+    iqamah_isha: getVal("iqamah_isha"),
   };
 }
 

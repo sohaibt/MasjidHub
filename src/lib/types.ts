@@ -21,6 +21,16 @@ export interface SiteConfig {
   jummah_time: { en: string; ar: string };
   masjid_lat: string;
   masjid_lng: string;
+  /**
+   * Congregation time for each prayer, as written on the masjid's board.
+   * A clock time ("1:15 PM", "13:15") or minutes after the adhan ("+10").
+   * Blank hides the iqamah line for that prayer.
+   */
+  iqamah_fajr: string;
+  iqamah_dhuhr: string;
+  iqamah_asr: string;
+  iqamah_maghrib: string;
+  iqamah_isha: string;
 }
 
 export interface Announcement {

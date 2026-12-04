@@ -63,6 +63,11 @@ export const demoConfig: SiteConfig = {
   jummah_time: { en: "1:00 PM", ar: "١:٠٠ ظهراً" },
   masjid_lat: "39.78",
   masjid_lng: "-89.65",
+  iqamah_fajr: "+20",
+  iqamah_dhuhr: "1:15 PM",
+  iqamah_asr: "5:00 PM",
+  iqamah_maghrib: "+10",
+  iqamah_isha: "+15",
 };
 
 export const demoAnnouncements: Announcement[] = [
