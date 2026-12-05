@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --no-warnings=MODULE_TYPELESS_PACKAGE_JSON scripts/check-prayer-times.mjs"
   },
   "dependencies": {
     "@radix-ui/react-progress": "^1.1.8",

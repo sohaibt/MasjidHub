@@ -213,6 +213,50 @@ export function findNextPrayer(
   };
 }
 
+export interface PendingIqamah {
+  key: PrayerKey;
+  /** "HH:MM" on the masjid's clock. */
+  iqamah: string;
+  secondsUntil: number;
+}
+
+/**
+ * The prayer whose adhan has been called but whose iqamah has not started,
+ * so the countdown can run to the iqamah the way the clock in the masjid does.
+ * `iqamahFor` returns the resolved "HH:MM" iqamah for a prayer, or null.
+ *
+ * An iqamah earlier on the clock than its adhan only counts as crossing
+ * midnight (a late Isha) when it is within the offset cap; otherwise it is a
+ * typo and is ignored rather than read as tomorrow.
+ */
+export function findPendingIqamah(
+  entries: PrayerEntry[],
+  iqamahFor: (key: PrayerKey, adhanTime: string) => string | null,
+  nowSeconds: number
+): PendingIqamah | null {
+  for (const entry of entries) {
+    if (NON_PRAYER_KEYS.includes(entry.key)) continue;
+    const adhan = timeToSeconds(entry.time);
+    const iqamah = iqamahFor(entry.key, entry.time);
+    const iqamahSeconds = iqamah ? timeToSeconds(iqamah) : null;
+    if (adhan === null || iqamah === null || iqamahSeconds === null) continue;
+
+    let end = iqamahSeconds;
+    if (end < adhan) {
+      end += SECONDS_PER_DAY;
+      if (end - adhan > MAX_IQAMAH_OFFSET_MINUTES * 60) continue;
+    }
+
+    // After midnight, the window that opened last night is a day behind.
+    for (const now of [nowSeconds, nowSeconds + SECONDS_PER_DAY]) {
+      if (now >= adhan && now < end) {
+        return { key: entry.key, iqamah, secondsUntil: end - now };
+      }
+    }
+  }
+  return null;
+}
+
 const UNITS = {
   en: { hour: "h", minute: "m", second: "s" },
   ar: { hour: "س", minute: "د", second: "ث" },
