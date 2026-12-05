@@ -26,11 +26,15 @@ export const masjidConfig = {
    * Public URL of the deployed site, without a trailing slash.
    *
    * Used for sitemap.xml, robots.txt and the JSON-LD structured data that lets
-   * search engines show your events as rich results. Set NEXT_PUBLIC_SITE_URL
-   * in your deploy environment (Netlify sets URL automatically — you can map it
-   * across) or edit the fallback here.
+   * search engines show your events as rich results. On Netlify this is picked
+   * up automatically from the URL variable Netlify sets at build time. Elsewhere,
+   * set NEXT_PUBLIC_SITE_URL in your deploy environment or edit the fallback here.
    */
-  SITE_URL: (process.env.NEXT_PUBLIC_SITE_URL || "https://example.org").replace(
+  SITE_URL: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.URL ||
+    "https://example.org"
+  ).replace(
     /\/+$/,
     ""
   ),

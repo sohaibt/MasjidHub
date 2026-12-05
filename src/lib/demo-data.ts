@@ -53,8 +53,8 @@ export const demoConfig: SiteConfig = {
   google_maps_embed_url:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.0!2d-89.65!3d39.78!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQ2JzQ4LjAiTiA4OcKwMzknMDAuMCJX!5e0!3m2!1sen!2sus!4v1",
   hero_message: {
-    en: "Ramadan Mubarak — May this blessed month bring you peace and blessings",
-    ar: "رمضان مبارك — نسأل الله أن يجعل هذا الشهر المبارك مليئاً بالسلام والبركات",
+    en: "Assalamu alaikum — a home for prayer, learning and community",
+    ar: "السلام عليكم — بيتٌ للصلاة والعلم والمجتمع",
   },
   facebook_url: "https://facebook.com",
   instagram_url: "https://instagram.com",
@@ -74,12 +74,12 @@ export const demoAnnouncements: Announcement[] = [
   {
     id: "1",
     date: daysFromNow(-1),
-    title_en: "Ramadan Schedule Update",
-    title_ar: "تحديث جدول رمضان",
+    title_en: "Updated Iqamah Times",
+    title_ar: "تحديث أوقات الإقامة",
     body_en:
-      "Taraweeh prayers will begin at 9:30 PM nightly. Please join us for iftar at sunset. Dinner will be provided for the community every night during Ramadan.",
+      "Iqamah times have been updated for the season. Check the prayer times bar at the top of this page for today's congregation times.",
     body_ar:
-      "ستبدأ صلاة التراويح في الساعة 9:30 مساءً كل ليلة. يرجى الانضمام إلينا للإفطار عند غروب الشمس. سيتم تقديم العشاء للمجتمع كل ليلة خلال شهر رمضان.",
+      "تم تحديث أوقات الإقامة لهذا الموسم. راجعوا شريط مواقيت الصلاة أعلى الصفحة لمعرفة أوقات الجماعة اليوم.",
     is_pinned: true,
     is_active: true,
   },

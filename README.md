@@ -318,7 +318,7 @@ A small inline script in `src/app/layout.tsx` applies the stored theme before th
 
 `sitemap.xml` and `robots.txt` are generated during the build from `src/app/sitemap.ts` and `src/app/robots.ts`.
 
-**Configuration:** All three need to know your public URL. Set it in your deploy environment:
+**Configuration:** All three need to know your public URL. On Netlify there is nothing to do: the build reads the `URL` variable that Netlify sets automatically (your custom domain once you add one). On other hosts, set it in your deploy environment:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-masjid.org
