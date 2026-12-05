@@ -64,8 +64,8 @@ export const demoConfig: SiteConfig = {
   masjid_lat: "39.78",
   masjid_lng: "-89.65",
   iqamah_fajr: "+20",
-  iqamah_dhuhr: "1:15 PM",
-  iqamah_asr: "5:00 PM",
+  iqamah_dhuhr: "+15",
+  iqamah_asr: "+15",
   iqamah_maghrib: "+10",
   iqamah_isha: "+15",
 };

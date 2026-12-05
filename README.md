@@ -8,7 +8,7 @@ A free, open-source website template that any masjid can set up in under an hour
 
 - **Google Sheets CMS** — Update your site by editing a Google Sheet. No database, no backend, no server.
 - **Bilingual (Arabic + English)** — Full RTL support with one-click language toggle
-- **Prayer Times** — Auto-fetched daily prayer times via the Aladhan API, with the next prayer highlighted, a live countdown, and the masjid's own iqamah time under each prayer
+- **Prayer Times** — Auto-fetched daily prayer times via the Aladhan API, with the next prayer highlighted, a live countdown, and the masjid's own iqamah time under each prayer, counted down after each adhan like the clock in the masjid
 - **Hijri Calendar** — Current Hijri date displayed prominently
 - **Events Calendar** — Monthly calendar view with category filters (prayers, iftars, lectures, fundraisers)
 - **Add to Calendar** — One click saves any event to Apple Calendar, Google Calendar, or Outlook
@@ -69,13 +69,13 @@ The countdown runs on **your masjid's clock**, not the visitor's, so someone che
 | `masjid_lat` | Your masjid's latitude (e.g., `33.7490`) | _(leave blank)_ |
 | `masjid_lng` | Your masjid's longitude (e.g., `-84.3880`) | _(leave blank)_ |
 
-**Iqamah (congregation) times:** Aladhan tells visitors when the prayer window opens. The time the congregation actually stands is the clock on your wall, and it changes on your schedule. Add one row per prayer. Leave a row blank to hide that iqamah line.
+**Iqamah (congregation) times:** Aladhan tells visitors when the prayer window opens. The time the congregation actually stands is the clock on your wall. At most masjids it is a set number of minutes after the adhan, so `+N` is the usual setting: it follows the adhan every day by itself and never needs updating. Add one row per prayer. Leave a row blank to hide that iqamah line.
 
 | key | value_en | value_ar |
 |-----|----------|----------|
 | `iqamah_fajr` | `+20` or `5:40 AM` | _(leave blank)_ |
-| `iqamah_dhuhr` | `1:15 PM` | _(leave blank)_ |
-| `iqamah_asr` | `5:00 PM` | _(leave blank)_ |
+| `iqamah_dhuhr` | `+15` or `1:15 PM` | _(leave blank)_ |
+| `iqamah_asr` | `+15` or `5:00 PM` | _(leave blank)_ |
 | `iqamah_maghrib` | `+10` | _(leave blank)_ |
 | `iqamah_isha` | `+15` or `8:30 PM` | _(leave blank)_ |
 
@@ -84,7 +84,7 @@ Two shapes are accepted in `value_en`:
 - A clock time, written the same way as an event time: `1:15 PM`, `1 PM`, or `13:15`. A bare `5:30` is read as 05:30, so afternoon times need `PM` or 24-hour form.
 - Minutes after the adhan, written with a plus: `+10` means ten minutes after the calculated time. This suits Maghrib, which always follows sunset. The offset is capped at 180 minutes.
 
-The iqamah line is shown under that prayer in the hero, in 24-hour form, and is labelled "Iqamah" / "الإقامة". It updates on the next rebuild, same as the rest of the sheet. A daily rebuild is enough for a board that moves by a few minutes through the season.
+The iqamah line is shown under that prayer in the hero, in 24-hour form, and is labelled "Iqamah" / "الإقامة". Between the adhan and the iqamah, the next-prayer callout switches to "Iqamah" and counts down to it, then moves on to the next prayer. A `+N` iqamah is worked out in the visitor's browser from that day's adhan, so it is always current. A fixed clock time changes when you edit the sheet, on the next rebuild.
 
 You can also set a timezone in `masjid.config.ts`:
 

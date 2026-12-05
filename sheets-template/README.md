@@ -39,12 +39,12 @@ Then add the following rows (one per line):
 | masjid_lat | 39.78 | |
 | masjid_lng | -89.65 | |
 | iqamah_fajr | +20 | |
-| iqamah_dhuhr | 1:15 PM | |
-| iqamah_asr | 5:00 PM | |
+| iqamah_dhuhr | +15 | |
+| iqamah_asr | +15 | |
 | iqamah_maghrib | +10 | |
 | iqamah_isha | +15 | |
 
-Iqamah is the congregation time on your masjid's board, shown under the calculated adhan. Use a clock time (`1:15 PM`, `13:15`) or minutes after the adhan (`+10`). Leave a row out to hide that prayer's iqamah line. `value_ar` is unused for these rows.
+Iqamah is the congregation time on your masjid's board, shown under the calculated adhan. Use minutes after the adhan (`+10`), which is how most masjids set it and follows the adhan every day by itself, or a fixed clock time (`1:15 PM`, `13:15`). Leave a row out to hide that prayer's iqamah line. `value_ar` is unused for these rows.
 
 ### Announcements Tab
 

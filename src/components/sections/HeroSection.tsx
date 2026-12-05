@@ -9,6 +9,7 @@ import { masjidConfig } from "../../../masjid.config";
 import {
   PRAYER_KEYS,
   findNextPrayer,
+  findPendingIqamah,
   formatCountdown,
   parseTiming,
   resolveIqamah,
@@ -183,12 +184,39 @@ export function HeroSection({ config }: { config: SiteConfig }) {
     return findNextPrayer(schedule.entries, nowSeconds, schedule.tomorrowFajr);
   }, [schedule, nowSeconds]);
 
-  const countdown = nextPrayer
-    ? nextPrayer.secondsUntil <= 0
+  // Between an adhan and its iqamah the callout counts down to the iqamah,
+  // as the clock in the masjid does.
+  const pendingIqamah = useMemo(() => {
+    if (!schedule || nowSeconds === null) return null;
+    return findPendingIqamah(
+      schedule.entries,
+      (key, adhan) => resolveIqamah(iqamahRaw(config, key), adhan),
+      nowSeconds
+    );
+  }, [schedule, nowSeconds, config]);
+
+  const callout = pendingIqamah
+    ? {
+        label: t("hero_iqamah", lang),
+        key: pendingIqamah.key,
+        time: pendingIqamah.iqamah,
+        secondsUntil: pendingIqamah.secondsUntil,
+        isTomorrow: false,
+      }
+    : nextPrayer && {
+        label: t("hero_next_prayer", lang),
+        key: nextPrayer.key,
+        time: nextPrayer.time,
+        secondsUntil: nextPrayer.secondsUntil,
+        isTomorrow: nextPrayer.isTomorrow,
+      };
+
+  const countdown = callout
+    ? callout.secondsUntil <= 0
       ? t("hero_prayer_now", lang)
       : t("hero_prayer_in", lang).replace(
           "{time}",
-          formatCountdown(nextPrayer.secondsUntil, lang)
+          formatCountdown(callout.secondsUntil, lang)
         )
     : "";
 
@@ -247,19 +275,19 @@ export function HeroSection({ config }: { config: SiteConfig }) {
           </h2>
 
           {/* Next prayer callout */}
-          {nextPrayer && (
+          {callout && (
             <div className="flex justify-center mb-4">
               <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-brandSolid text-white rounded-xl px-5 py-3 shadow-md">
                 <span className="text-[11px] uppercase tracking-wider text-white/70">
-                  {t("hero_next_prayer", lang)}
+                  {callout.label}
                 </span>
                 <span className="text-base font-bold">
-                  {t(PRAYER_LABEL_KEYS[nextPrayer.key], lang)}
+                  {t(PRAYER_LABEL_KEYS[callout.key], lang)}
                 </span>
                 <span className="text-base font-semibold text-accent" dir="ltr">
-                  {nextPrayer.time}
+                  {callout.time}
                 </span>
-                {nextPrayer.isTomorrow && (
+                {callout.isTomorrow && (
                   <span className="text-xs text-white/70">
                     {t("hero_prayer_tomorrow", lang)}
                   </span>
@@ -290,7 +318,7 @@ export function HeroSection({ config }: { config: SiteConfig }) {
                 // tomorrow's Fajr, marking the Fajr tile would misread as though
                 // it were still ahead of us today.
                 const isNext =
-                  nextPrayer?.key === entry.key && !nextPrayer.isTomorrow;
+                  callout?.key === entry.key && !callout.isTomorrow;
                 const iqamah = resolveIqamah(
                   iqamahRaw(config, entry.key),
                   entry.time
