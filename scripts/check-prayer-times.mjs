@@ -1,7 +1,10 @@
 // Self-check for the pure prayer-time helpers. Run with `npm test`.
 // Node strips the TypeScript types on import, so no test runner is needed.
 import assert from "node:assert/strict";
-import { findPendingIqamah, resolveIqamah } from "../src/lib/prayer-times.ts";
+import {
+  findPendingIqamah,
+  resolveIqamah,
+} from "../src/lib/prayer-times.ts";
 
 const entries = [
   { key: "Fajr", time: "05:44" },
@@ -52,5 +55,14 @@ assert.equal(
 );
 // No iqamah configured: nothing pending.
 assert.equal(findPendingIqamah(entries, withIqamah({}), at(5, 50)), null);
+
+// Direct parsing checks for offsets and clock times.
+assert.equal(resolveIqamah("+20", "05:44"), "06:04");
+assert.equal(resolveIqamah("+15 min", "11:49"), "12:04");
+assert.equal(resolveIqamah("1:15 PM", "11:49"), "13:15");
+assert.equal(resolveIqamah("13:15", "11:49"), "13:15");
+assert.equal(resolveIqamah("6:15pm", "18:00"), "18:15");
+assert.equal(resolveIqamah("", "05:44"), null);
+assert.equal(resolveIqamah("not-a-time", "05:44"), null);
 
 console.log("all prayer-time checks passed");

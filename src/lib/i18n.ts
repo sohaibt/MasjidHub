@@ -4,6 +4,7 @@ export const translations = {
   // Navigation
   nav_home: { en: "Home", ar: "الرئيسية" },
   nav_events: { en: "Events", ar: "الفعاليات" },
+  nav_programs: { en: "Programs", ar: "البرامج" },
   nav_announcements: { en: "Announcements", ar: "الإعلانات" },
   nav_donate: { en: "Donate", ar: "تبرع" },
   nav_contact: { en: "Contact", ar: "تواصل معنا" },
@@ -52,6 +53,23 @@ export const translations = {
   events_iftars: { en: "Iftars", ar: "الإفطار" },
   events_lectures: { en: "Lectures", ar: "المحاضرات" },
   events_fundraisers: { en: "Fundraisers", ar: "جمع التبرعات" },
+  events_classes: { en: "Classes", ar: "الدروس" },
+  events_youth: { en: "Youth", ar: "الشباب" },
+  events_community: { en: "Community", ar: "المجتمع" },
+
+  // Programs
+  programs_title: { en: "Programs", ar: "البرامج" },
+  programs_empty: {
+    en: "No active programs at this time.",
+    ar: "لا توجد برامج نشطة حالياً.",
+  },
+  programs_all: { en: "All", ar: "الكل" },
+  programs_quran: { en: "Quran", ar: "القرآن" },
+  programs_hadith: { en: "Hadith", ar: "الحديث" },
+  programs_arabic: { en: "Arabic", ar: "العربية" },
+  programs_youth: { en: "Youth", ar: "الشباب" },
+  programs_ramadan: { en: "Ramadan", ar: "رمضان" },
+  programs_instructor: { en: "Instructor", ar: "المعلّم" },
 
   // Calendar
   calendar_prev: { en: "Previous", ar: "السابق" },
@@ -115,7 +133,15 @@ export const translations = {
   category_iftar: { en: "Iftar", ar: "إفطار" },
   category_lecture: { en: "Lecture", ar: "محاضرة" },
   category_fundraiser: { en: "Fundraiser", ar: "جمع تبرعات" },
+  category_class: { en: "Class", ar: "درس" },
+  category_youth: { en: "Youth", ar: "شباب" },
+  category_community: { en: "Community", ar: "مجتمع" },
   category_other: { en: "Event", ar: "حدث" },
+  category_quran: { en: "Quran", ar: "قرآن" },
+  category_hadith: { en: "Hadith", ar: "حديث" },
+  category_arabic: { en: "Arabic", ar: "عربية" },
+  category_ramadan: { en: "Ramadan", ar: "رمضان" },
+  category_program_other: { en: "Program", ar: "برنامج" },
 
   // Language toggle
   lang_toggle: { en: "ع", ar: "EN" },
@@ -139,11 +165,52 @@ export function getCategoryLabel(
   return translations[key]?.[lang] || category;
 }
 
-export function getCategoryBadgeVariant(
-  category: string
-): "prayer" | "iftar" | "lecture" | "fundraiser" | "other" {
-  const validCategories = ["prayer", "iftar", "lecture", "fundraiser", "other"];
-  return validCategories.includes(category)
-    ? (category as "prayer" | "iftar" | "lecture" | "fundraiser" | "other")
+export type CategoryBadgeVariant =
+  | "prayer"
+  | "iftar"
+  | "lecture"
+  | "fundraiser"
+  | "class"
+  | "youth"
+  | "community"
+  | "quran"
+  | "hadith"
+  | "arabic"
+  | "ramadan"
+  | "other";
+
+export function getCategoryBadgeVariant(category: string): CategoryBadgeVariant {
+  const validCategories: CategoryBadgeVariant[] = [
+    "prayer",
+    "iftar",
+    "lecture",
+    "fundraiser",
+    "class",
+    "youth",
+    "community",
+    "quran",
+    "hadith",
+    "arabic",
+    "ramadan",
+    "other",
+  ];
+  return validCategories.includes(category as CategoryBadgeVariant)
+    ? (category as CategoryBadgeVariant)
     : "other";
+}
+
+export function getProgramCategoryLabel(
+  category: string,
+  lang: Language
+): string {
+  if (category === "other") {
+    return t("category_program_other", lang);
+  }
+  return getCategoryLabel(category, lang);
+}
+
+export function getProgramCategoryBadgeVariant(
+  category: string
+): CategoryBadgeVariant {
+  return getCategoryBadgeVariant(category);
 }

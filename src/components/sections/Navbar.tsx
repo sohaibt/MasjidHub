@@ -9,7 +9,7 @@ import { useTheme } from "@/lib/theme-context";
 import { t } from "@/lib/i18n";
 import type { SiteConfig } from "@/lib/types";
 
-const navLinks = [
+const baseNavLinks = [
   { key: "nav_home" as const, href: "#home" },
   { key: "nav_events" as const, href: "#events" },
   { key: "nav_announcements" as const, href: "#announcements" },
@@ -17,12 +17,26 @@ const navLinks = [
   { key: "nav_contact" as const, href: "#contact" },
 ];
 
-export function Navbar({ config }: { config: SiteConfig }) {
+export function Navbar({
+  config,
+  showPrograms = false,
+}: {
+  config: SiteConfig;
+  showPrograms?: boolean;
+}) {
   const { lang, toggleLanguage, isRTL } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const masjidName = isRTL ? config.masjid_name.ar : config.masjid_name.en;
+  const navLinks = showPrograms
+    ? [
+        baseNavLinks[0],
+        baseNavLinks[1],
+        { key: "nav_programs" as const, href: "#programs" },
+        ...baseNavLinks.slice(2),
+      ]
+    : baseNavLinks;
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-sm border-b border-line shadow-sm">

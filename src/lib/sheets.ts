@@ -4,6 +4,7 @@ import type {
   Announcement,
   MasjidEvent,
   DonationCampaign,
+  MasjidProgram,
 } from "./types";
 
 const SHEETS_BASE_URL = "https://sheets.googleapis.com/v4/spreadsheets";
@@ -183,4 +184,47 @@ export async function fetchDonations(): Promise<DonationCampaign[]> {
       is_active: parseBool(row.is_active),
     }))
     .filter((d) => d.is_active);
+}
+
+const PROGRAM_CATEGORIES: MasjidProgram["category"][] = [
+  "quran",
+  "hadith",
+  "arabic",
+  "youth",
+  "ramadan",
+  "other",
+];
+
+/**
+ * Fetches and parses the Programs tab.
+ * Returns only active programs. Missing or empty tabs yield [].
+ */
+export async function fetchPrograms(): Promise<MasjidProgram[]> {
+  const rows = await fetchSheet("Programs");
+
+  return rows
+    .map((row) => {
+      const category = PROGRAM_CATEGORIES.includes(
+        row.category as MasjidProgram["category"]
+      )
+        ? (row.category as MasjidProgram["category"])
+        : "other";
+
+      return {
+        id: row.id || "",
+        title_en: row.title_en || "",
+        title_ar: row.title_ar || "",
+        schedule_en: row.schedule_en || "",
+        schedule_ar: row.schedule_ar || "",
+        category,
+        instructor_en: row.instructor_en || "",
+        instructor_ar: row.instructor_ar || "",
+        location_en: row.location_en || "",
+        location_ar: row.location_ar || "",
+        description_en: row.description_en || "",
+        description_ar: row.description_ar || "",
+        is_active: parseBool(row.is_active),
+      };
+    })
+    .filter((program) => program.is_active);
 }

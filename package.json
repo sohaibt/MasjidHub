@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --no-warnings=MODULE_TYPELESS_PACKAGE_JSON scripts/check-prayer-times.mjs"
+    "test": "node --no-warnings=MODULE_TYPELESS_PACKAGE_JSON scripts/check-prayer-times.mjs && node --no-warnings=MODULE_TYPELESS_PACKAGE_JSON scripts/check-categories.mjs"
   },
   "dependencies": {
     "@radix-ui/react-progress": "^1.1.8",
