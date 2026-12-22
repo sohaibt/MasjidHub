@@ -54,7 +54,15 @@ export interface MasjidEvent {
   description_ar: string;
   location_en: string;
   location_ar: string;
-  category: "prayer" | "iftar" | "lecture" | "fundraiser" | "other";
+  category:
+    | "prayer"
+    | "iftar"
+    | "lecture"
+    | "fundraiser"
+    | "class"
+    | "youth"
+    | "community"
+    | "other";
   volunteer_needed: boolean;
   volunteer_contact: string;
 }
@@ -69,6 +77,22 @@ export interface DonationCampaign {
   current_amount: number;
   currency: string;
   donate_link: string;
+  is_active: boolean;
+}
+
+export interface MasjidProgram {
+  id: string;
+  title_en: string;
+  title_ar: string;
+  schedule_en: string;
+  schedule_ar: string;
+  category: "quran" | "hadith" | "arabic" | "youth" | "ramadan" | "other";
+  instructor_en: string;
+  instructor_ar: string;
+  location_en: string;
+  location_ar: string;
+  description_en: string;
+  description_ar: string;
   is_active: boolean;
 }
 

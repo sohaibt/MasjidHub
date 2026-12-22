@@ -6,10 +6,11 @@ This guide walks you through setting up the Google Sheet that powers your Masjid
 
 1. Go to [Google Sheets](https://sheets.google.com) and create a new spreadsheet
 2. Name it **"Masjid Hub Data"** (or any name you prefer)
-3. Create **4 tabs** (sheets) at the bottom, named exactly:
+3. Create **5 tabs** (sheets) at the bottom, named exactly:
    - `Config`
    - `Announcements`
    - `Events`
+   - `Programs`
    - `Donations`
 
 ## Step 2: Set Up Each Tab
@@ -59,9 +60,17 @@ Columns: `id` | `date` | `title_en` | `title_ar` | `body_en` | `body_ar` | `is_p
 
 Columns: `id` | `date` | `time` | `title_en` | `title_ar` | `description_en` | `description_ar` | `location_en` | `location_ar` | `category` | `volunteer_needed` | `volunteer_contact`
 
-- **category**: Must be one of: `prayer`, `iftar`, `lecture`, `fundraiser`, `other`
+- **category**: Must be one of: `prayer`, `iftar`, `lecture`, `fundraiser`, `class`, `youth`, `community`, `other`
 - **volunteer_needed**: TRUE or FALSE
 - **volunteer_contact**: A WhatsApp link (https://wa.me/NUMBER) or email address
+
+### Programs Tab
+
+Columns: `id` | `title_en` | `title_ar` | `schedule_en` | `schedule_ar` | `category` | `instructor_en` | `instructor_ar` | `location_en` | `location_ar` | `description_en` | `description_ar` | `is_active`
+
+- **category**: Must be one of: `quran`, `hadith`, `arabic`, `youth`, `ramadan`, `other`
+- **is_active**: TRUE or FALSE — set to FALSE to hide a program
+- If this tab is missing or empty, the Programs section is omitted from the site
 
 ### Donations Tab
 

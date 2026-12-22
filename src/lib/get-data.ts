@@ -3,20 +3,29 @@ import {
   fetchAnnouncements,
   fetchEvents,
   fetchDonations,
+  fetchPrograms,
 } from "./sheets";
 import {
   demoConfig,
   demoAnnouncements,
   demoEvents,
   demoDonations,
+  demoPrograms,
 } from "./demo-data";
-import type { SiteConfig, Announcement, MasjidEvent, DonationCampaign } from "./types";
+import type {
+  SiteConfig,
+  Announcement,
+  MasjidEvent,
+  DonationCampaign,
+  MasjidProgram,
+} from "./types";
 
 export interface SiteData {
   config: SiteConfig;
   announcements: Announcement[];
   events: MasjidEvent[];
   donations: DonationCampaign[];
+  programs: MasjidProgram[];
 }
 
 /**
@@ -36,14 +45,16 @@ export async function getSiteData(): Promise<SiteData> {
       announcements: demoAnnouncements,
       events: demoEvents,
       donations: demoDonations,
+      programs: demoPrograms,
     };
   }
 
-  const [config, announcements, events, donations] = await Promise.all([
+  const [config, announcements, events, donations, programs] = await Promise.all([
     fetchConfig(),
     fetchAnnouncements(),
     fetchEvents(),
     fetchDonations(),
+    fetchPrograms(),
   ]);
 
   return {
@@ -51,5 +62,7 @@ export async function getSiteData(): Promise<SiteData> {
     announcements: announcements.length > 0 ? announcements : demoAnnouncements,
     events: events.length > 0 ? events : demoEvents,
     donations: donations.length > 0 ? donations : demoDonations,
+    // Live sheets without a Programs tab should omit the section, not show demo classes.
+    programs,
   };
 }

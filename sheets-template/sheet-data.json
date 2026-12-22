@@ -40,6 +40,16 @@
       ["3", "2025-03-15", "7:30 PM", "Quran Study Circle", "حلقة دراسة القرآن", "Weekly Quran study and tafseer session.", "جلسة دراسة القرآن والتفسير الأسبوعية.", "Library", "المكتبة", "lecture", "FALSE", ""]
     ]
   },
+  "Programs": {
+    "headers": ["id", "title_en", "title_ar", "schedule_en", "schedule_ar", "category", "instructor_en", "instructor_ar", "location_en", "location_ar", "description_en", "description_ar", "is_active"],
+    "rows": [
+      ["1", "Weekend Quran Circle", "حلقة القرآن في عطلة نهاية الأسبوع", "Saturdays, 10:00 AM", "السبت، ١٠:٠٠ صباحاً", "quran", "Ustadha Maryam", "الأستاذة مريم", "Library", "المكتبة", "Tajweed and recitation practice for adults.", "تدريب على التجويد والتلاوة للكبار.", "TRUE"],
+      ["2", "Hadith Study", "دراسة الحديث", "Wednesdays after Isha", "الأربعاء بعد العشاء", "hadith", "Imam Hassan", "الإمام حسن", "Prayer Hall", "قاعة الصلاة", "Weekly reading from a classical hadith collection.", "قراءة أسبوعية من أحد كتب الحديث.", "TRUE"],
+      ["3", "Arabic Foundations", "أساسيات اللغة العربية", "Sundays, 11:30 AM", "الأحد، ١١:٣٠ صباحاً", "arabic", "Brother Yusuf", "الأخ يوسف", "Classroom A", "الفصل أ", "Letters, reading, and everyday phrases for beginners.", "الحروف والقراءة والعبارات اليومية للمبتدئين.", "TRUE"],
+      ["4", "Youth and Kindergarten Circle", "حلقة الشباب وروضة الأطفال", "Saturdays, 9:00 AM", "السبت، ٩:٠٠ صباحاً", "youth", "Sister Amina", "الأخت أمينة", "Youth Room", "غرفة الشباب", "Stories and discussion for children and teens.", "قصص ونقاش للأطفال والمراهقين.", "TRUE"],
+      ["5", "Ramadan Preparation Series", "سلسلة الاستعداد لرمضان", "Sunday evenings before Ramadan", "أمسيات الأحد قبل رمضان", "ramadan", "Sheikh Ahmad", "الشيخ أحمد", "Main Hall", "القاعة الرئيسية", "Practical reminders ahead of Ramadan.", "تذكير عملي قبل حلول رمضان.", "TRUE"]
+    ]
+  },
   "Donations": {
     "headers": ["id", "title_en", "title_ar", "description_en", "description_ar", "goal_amount", "current_amount", "currency", "donate_link", "is_active"],
     "rows": [

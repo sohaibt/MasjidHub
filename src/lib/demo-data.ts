@@ -1,4 +1,10 @@
-import type { SiteConfig, Announcement, MasjidEvent, DonationCampaign } from "./types";
+import type {
+  SiteConfig,
+  Announcement,
+  MasjidEvent,
+  DonationCampaign,
+  MasjidProgram,
+} from "./types";
 
 /**
  * Demo data used when Google Sheets is not configured.
@@ -237,6 +243,94 @@ export const demoDonations: DonationCampaign[] = [
     current_amount: 0,
     currency: "USD",
     donate_link: "https://example.com/donate/general",
+    is_active: true,
+  },
+];
+
+export const demoPrograms: MasjidProgram[] = [
+  {
+    id: "1",
+    title_en: "Weekend Quran Circle",
+    title_ar: "حلقة القرآن في عطلة نهاية الأسبوع",
+    schedule_en: "Saturdays, 10:00 AM",
+    schedule_ar: "السبت، ١٠:٠٠ صباحاً",
+    category: "quran",
+    instructor_en: "Ustadha Maryam",
+    instructor_ar: "الأستاذة مريم",
+    location_en: "Library",
+    location_ar: "المكتبة",
+    description_en:
+      "Tajweed and recitation practice for adults, with a short weekly reflection.",
+    description_ar:
+      "تدريب على التجويد والتلاوة للكبار، مع تأمل أسبوعي قصير.",
+    is_active: true,
+  },
+  {
+    id: "2",
+    title_en: "Hadith Study",
+    title_ar: "دراسة الحديث",
+    schedule_en: "Wednesdays after Isha",
+    schedule_ar: "الأربعاء بعد العشاء",
+    category: "hadith",
+    instructor_en: "Imam Hassan",
+    instructor_ar: "الإمام حسن",
+    location_en: "Prayer Hall",
+    location_ar: "قاعة الصلاة",
+    description_en:
+      "A weekly reading from a classical hadith collection, open to brothers and sisters.",
+    description_ar:
+      "قراءة أسبوعية من أحد كتب الحديث، مفتوحة للإخوة والأخوات.",
+    is_active: true,
+  },
+  {
+    id: "3",
+    title_en: "Arabic Foundations",
+    title_ar: "أساسيات اللغة العربية",
+    schedule_en: "Sundays, 11:30 AM",
+    schedule_ar: "الأحد، ١١:٣٠ صباحاً",
+    category: "arabic",
+    instructor_en: "Brother Yusuf",
+    instructor_ar: "الأخ يوسف",
+    location_en: "Classroom A",
+    location_ar: "الفصل أ",
+    description_en:
+      "Letters, reading, and everyday phrases for beginners of all ages.",
+    description_ar:
+      "الحروف والقراءة والعبارات اليومية للمبتدئين من جميع الأعمار.",
+    is_active: true,
+  },
+  {
+    id: "4",
+    title_en: "Youth and Kindergarten Circle",
+    title_ar: "حلقة الشباب وروضة الأطفال",
+    schedule_en: "Saturdays, 9:00 AM",
+    schedule_ar: "السبت، ٩:٠٠ صباحاً",
+    category: "youth",
+    instructor_en: "Sister Amina",
+    instructor_ar: "الأخت أمينة",
+    location_en: "Youth Room",
+    location_ar: "غرفة الشباب",
+    description_en:
+      "Stories, duas, and crafts for children, plus a discussion group for teens.",
+    description_ar:
+      "قصص وأدعية وأنشطة للأطفال، مع حلقة نقاش للمراهقين.",
+    is_active: true,
+  },
+  {
+    id: "5",
+    title_en: "Ramadan Preparation Series",
+    title_ar: "سلسلة الاستعداد لرمضان",
+    schedule_en: "Four Sunday evenings before Ramadan",
+    schedule_ar: "أربعة أمسيات أحد قبل رمضان",
+    category: "ramadan",
+    instructor_en: "Sheikh Ahmad",
+    instructor_ar: "الشيخ أحمد",
+    location_en: "Main Hall",
+    location_ar: "القاعة الرئيسية",
+    description_en:
+      "Practical reminders on fasting, Quran goals, and family routines ahead of Ramadan.",
+    description_ar:
+      "تذكير عملي بالصيام وأهداف القرآن وروتين الأسرة قبل حلول رمضان.",
     is_active: true,
   },
 ];

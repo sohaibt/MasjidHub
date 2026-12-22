@@ -23,6 +23,9 @@ const categoryFilters = [
   { key: "iftar", i18n: "events_iftars" as const },
   { key: "lecture", i18n: "events_lectures" as const },
   { key: "fundraiser", i18n: "events_fundraisers" as const },
+  { key: "class", i18n: "events_classes" as const },
+  { key: "youth", i18n: "events_youth" as const },
+  { key: "community", i18n: "events_community" as const },
 ];
 
 function formatDate(dateStr: string, lang: string): string {
